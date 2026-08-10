@@ -9,12 +9,15 @@
 # package. ROOT/art are unrelated; the only real dep is rucio-clients.
 
 context:
-  version: "1.6.1"
+  version: "1.6.3"
   # Upstream tags zero-pad each version component to two digits
-  # (e.g. 1.6.1 -> 01.06.01). Pad any single-digit component with a leading
+  # (e.g. 1.6.3 -> 01.06.03). Pad any single-digit component with a leading
   # zero by prepending "0" and keeping the last two characters.
-  parts: ${{ version | split('.') }}
-  tag: ${{ ("0" ~ parts[0])[-2:] ~ "." ~ ("0" ~ parts[1])[-2:] ~ "." ~ ("0" ~ parts[2])[-2:] }}
+  # Keep the split inline: `split` returns a lazy minijinja iterator, and a
+  # context value holding one stringifies to the literal "<iterator>" when the
+  # context is round-tripped (e.g. by `rattler-build bump-recipe`), which then
+  # renders the tag as "0<.0i.0t".
+  tag: ${{ ("0" ~ (version | split('.'))[0])[-2:] ~ "." ~ ("0" ~ (version | split('.'))[1])[-2:] ~ "." ~ ("0" ~ (version | split('.'))[2])[-2:] }}
 
 package:
   name: dune-justin
@@ -22,9 +25,10 @@ package:
 
 source:
   url: https://github.com/DUNE/dune-justin/archive/refs/tags/${{ tag }}.tar.gz
-  sha256: 56946816a47b89d8ec4c44a6bd36ba1ddc4f27b1ac728949d6ed115f8b66569e
+  sha256: 0e9f72f9e1c8f869af7f42415def5644d8f08c523b6c527b68f580ee778fd564
   patches:
     - patches/os_release.patch
+
 
 build:
   number: 1
