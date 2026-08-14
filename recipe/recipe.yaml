@@ -9,7 +9,7 @@
 # package. ROOT/art are unrelated; the only real dep is rucio-clients.
 
 context:
-  version: "1.6.3"
+  version: "01.06.08"
   # Upstream tags zero-pad each version component to two digits
   # (e.g. 1.6.3 -> 01.06.03). Pad any single-digit component with a leading
   # zero by prepending "0" and keeping the last two characters.
@@ -25,13 +25,13 @@ package:
 
 source:
   url: https://github.com/DUNE/dune-justin/archive/refs/tags/${{ tag }}.tar.gz
-  sha256: 0e9f72f9e1c8f869af7f42415def5644d8f08c523b6c527b68f580ee778fd564
+  sha256: 504072543d6e0e58852f66aab01328ff5f6004a964a401ce782d8fc55ee91f53
   patches:
     - patches/os_release.patch
 
 
 build:
-  number: 1
+  number: 0
   skip:
     - win
   script: build.sh
